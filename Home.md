@@ -5,5 +5,7 @@
 ```
 sudo apt-get update
 sudo apt-get install apache2 libapache2-mod-passenger
-# libapache2-mod-passenger为运行ruby语言的模块，相当于php
+
+#libapache2-mod-passenger为运行ruby语言的模块，相当于php
 ```
+
