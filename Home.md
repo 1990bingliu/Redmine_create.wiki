@@ -1,11 +1,11 @@
-# ubuntu 16.0下安装 redmine
-基于Ubuntu+Apache+Passenger+MySQL的Redmine安装笔记
+# ubuntu 16.0下 安装redmine
 
-## step.1 安装apache2及apache相关组件
+* step.1 下载linux一键安装包
+
+* step.2 打开终端，给安装权限
 ```
-sudo apt-get update
-sudo apt-get install apache2 libapache2-mod-passenger
-
-#libapache2-mod-passenger为运行ruby语言的模块，相当于php
+cd ~/Donwloads
+chmod +x XXX.run
+sudo ./XXX.run
 ```
 
