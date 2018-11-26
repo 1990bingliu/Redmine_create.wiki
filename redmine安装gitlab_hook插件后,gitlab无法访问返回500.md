@@ -28,6 +28,8 @@ App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_contr
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:130:in `find_repository'
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:11:in `index'
 ```
+发现提示无法找到仓库
 
-
-http://10.0.2.7:8080/redmine/gitlab_hook?project_id=kungfu-web&key=hQZRjkpuKXEIOwUPQlvv
+```
+http://10.0.2.7:8080/redmine/gitlab_hook?project_id=<redmine-project-name>&repository_name=<redmine-repos-name>&key=<redmine_key>
+```
