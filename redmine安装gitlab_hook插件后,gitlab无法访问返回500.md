@@ -41,17 +41,24 @@ App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_contr
 
 于是猜测redmine中的项目名应该与git仓库的标识名应该要一至，方可默认能正确读取项目名与仓库名!
 
-```
-http://10.0.2.7:8080/redmine/gitlab_hook?project_id=<redmine-project-name>&repository_name=<redmine-repos-name>&key=<redmine_key>
-```
+打开redmine站点>配置>仓库，删除原来的仓库记录，重新创建仓库，并把标识名设置成与项目名相同，于再打开gitlab，的集成web_hook
 
-# 
+`测试成功`。
 
+# 如果一个项目有多个不同的仓库怎么处理呢？
+
+继续摸索，打开redmine安装目录，找到并打开`public/htdocs/plugins/redmine_gitlab_hook/app/controller/redmine_gitlab_hooke.rb`
+研究代码，发现定义
 ```
   def get_project_identifier
     identifier = params[:project_id] || params[:repository_name]
     raise ActiveRecord::RecordNotFound, 'Project identifier not specified' if identifier.nil?
     return identifier
   end
+```
+可见，如果未设置repository_name，将默认设置成project_id，于是可知道，在gitlab的webhook中，需要多传一个repository_name的参数，如下设置
 
 ```
+http://10.0.2.7:8080/redmine/gitlab_hook?project_id=<redmine-project-name>&repository_name=<redmine-repos-name>&key=<redmine_key>
+```
+完成解决问题
