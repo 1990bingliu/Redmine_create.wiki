@@ -5,10 +5,17 @@ http://10.0.2.7:8080/redmine/gitlab_hook?project_id=<redmine-project-name>&key=<
 ```
 点击`test`后，提示500报错
 ```
+Internal error
 
+An error occurred on the page you were trying to access.
+If you continue to experience problems please contact your Redmine administrator for assistance.
+
+If you are the Redmine administrator, check your log files for details about the error.
+
+Back
 ```
 
-
+# How to re
 返回 500错误，查看日志apache2 error_log 后，发现
 ```
 App 2861 stderr: Started POST "/redmine/gitlab_hook?project_id=web-test&key=hQZRjkpuKXEIOwUPQlvv" for 10.0.2.5 at 2018-11-26 19:48:18 +0800
