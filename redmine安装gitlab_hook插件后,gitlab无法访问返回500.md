@@ -1,4 +1,14 @@
 # gitlab中的集成功能，添加redmine的web_hook后无法正常使用redmine提供的hook
+在gitlab的集成中，添加了一个指向redmine服务器的 web_hook
+```
+http://10.0.2.7:8080/redmine/gitlab_hook?project_id=<redmine-project-name>&key=<redmine_key>
+```
+点击`test`后，提示500报错
+```
+
+```
+
+
 返回 500错误，查看日志apache2 error_log 后，发现
 ```
 App 2861 stderr: Started POST "/redmine/gitlab_hook?project_id=web-test&key=hQZRjkpuKXEIOwUPQlvv" for 10.0.2.5 at 2018-11-26 19:48:18 +0800
