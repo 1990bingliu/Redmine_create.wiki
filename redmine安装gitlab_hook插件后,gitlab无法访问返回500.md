@@ -27,7 +27,8 @@ App 2861 stderr: TypeError (Project '<redmine-project-name>' ('<redmine-project-
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:138:in `find_repository'
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:11:in `index'
 ```
-发现提示无法找到仓库
+发现提示无法找到仓库，于是怀疑project_id应该是redmine中的配置的git仓库名数据库中设置的标识名
+于是改成redmine中配置的标识名，发现报另一个错，返回404，无法找到项目
 
 ```
 App 2861 stderr: Started POST "/redmine/gitlab_hook?project_id=web-test&key=hQZRjkpuKXEIOwUPQlvv" for 10.0.2.5 at 2018-11-26 19:48:18 +0800
@@ -36,7 +37,7 @@ App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_contr
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:130:in `find_repository'
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:11:in `index'
 ```
-
+于是猜测redmine中的项目名应该与git仓库的标识名应该要一至，方可默认能正确读取项目名与仓库名!
 
 ```
 http://10.0.2.7:8080/redmine/gitlab_hook?project_id=<redmine-project-name>&repository_name=<redmine-repos-name>&key=<redmine_key>
