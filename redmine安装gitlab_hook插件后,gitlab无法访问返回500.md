@@ -15,7 +15,7 @@ If you are the Redmine administrator, check your log files for details about the
 Back
 ```
 
-# How to re
+# 如何解决
 返回 500错误，查看日志apache2 error_log 后，发现
 ```
 App 2861 stderr: Started POST "/redmine/gitlab_hook?project_id=web-test&key=hQZRjkpuKXEIOwUPQlvv" for 10.0.2.5 at 2018-11-26 19:48:18 +0800
@@ -29,7 +29,5 @@ App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_contr
 App 2861 stderr:   plugins/redmine_gitlab_hook/app/controllers/gitlab_hook_controller.rb:11:in `index'
 ```
 
-```
 
-```
 http://10.0.2.7:8080/redmine/gitlab_hook?project_id=kungfu-web&key=hQZRjkpuKXEIOwUPQlvv
